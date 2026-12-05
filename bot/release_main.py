@@ -25,6 +25,7 @@ if not FROZEN:
 import numpy as np  # noqa: E402
 
 import bot  # noqa: E402
+import live_update  # noqa: E402
 
 VERSION = "1.2"
 
@@ -69,4 +70,6 @@ if __name__ == "__main__":
     if "--selftest" in sys.argv:
         selftest()
     else:
+        if os.environ.get("STXRY_NO_UPDATE") != "1":
+            live_update.update(DATA / "PPO_POLICY.pt")       # the newest snapshot, if there is one and we can get it
         bot.StxryBot("stxry/v%s" % VERSION).run()

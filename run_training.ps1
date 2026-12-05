@@ -30,6 +30,8 @@ $milestone = 250000000
 New-Item -ItemType Directory -Force logs\history, $milestones | Out-Null
 Remove-Item $stopFile -ErrorAction SilentlyContinue
 $PID | Set-Content logs\keeper.pid
+# keeps the public download live (publish_live.py; stop it with the file logs\stop_publishing). Only one copy runs.
+Start-Process -FilePath (Join-Path $root ".venv\Scripts\python.exe") -ArgumentList "publish_live.py" -WorkingDirectory $root -WindowStyle Hidden
 # 24 workers: 32 were a bit faster but left only 1 GB of memory headroom on this 32 GB PC
 # one thread per worker process: numpy must not spread itself over all cores in each of them
 $env:OPENBLAS_NUM_THREADS = "1"; $env:OMP_NUM_THREADS = "1"; $env:MKL_NUM_THREADS = "1"

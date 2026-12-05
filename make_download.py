@@ -35,7 +35,8 @@ language = "python"
 tags = ["1v1"]
 """
 
-NOTES = """Work in progress: a snapshot of the network at {step:,} training steps. It is still learning.
+NOTES = """Work in progress; it is still learning. **The bot fetches the newest snapshot each time it starts**, so you
+only need to download it once.
 
 **Download:** [{zip}]({link})
 
@@ -57,7 +58,7 @@ def build():
     work = Path(tempfile.mkdtemp(prefix="stxry_build_"))
     src = work / "src"        # built from a copy: next to bot\__init__.py, "import bot" would find the package, not bot.py
     src.mkdir()
-    for name in ("release_main.py", "bot.py", "core.py", "scripts.py"):
+    for name in ("release_main.py", "bot.py", "core.py", "scripts.py", "live_update.py"):
         shutil.copy2(ROOT / "bot" / name, src / name)
     subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--onedir", "--console", "--name", "stxry",
                     "--paths", str(src), "--collect-all", "rlbot", "--collect-all", "rlbot_flatbuffers",
@@ -93,11 +94,10 @@ def pack():
                 z.write(p, "stxry-v1.2/" + p.relative_to(OUT).as_posix())
     os.replace(tmp, ZIP)
     print("%s, %d MB" % (ZIP, ZIP.stat().st_size / 1e6))
-    return int(ck.name)
 
 
-def publish(step):
-    notes = NOTES.format(step=step, zip=ZIP.name, link=LINK)
+def publish():
+    notes = NOTES.format(zip=ZIP.name, link=LINK)
     gh = ["gh", "release"]
     if subprocess.run(gh + ["view", TAG, "--repo", REPO], capture_output=True).returncode:
         subprocess.run(gh + ["create", TAG, str(ZIP), "--repo", REPO, "--title", TITLE, "--notes", notes, "--latest"],
@@ -117,6 +117,6 @@ if __name__ == "__main__":
         build()
     if not (EXE_DIR / "stxry.exe").exists():
         raise SystemExit("not built yet: run it with --build first")
-    step = pack()
+    pack()
     if a.publish:
-        publish(step)
+        publish()

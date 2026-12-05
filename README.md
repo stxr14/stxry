@@ -7,7 +7,8 @@
 **[Download the latest V1.2 snapshot](https://github.com/stxr14/stxry/releases/latest/download/stxry-v1.2.zip)**
 (Windows, 175 MB). Install [RLBot v5](https://rlbot.org), extract the zip, add the `stxry-v1.2` folder as a bot folder
 in RLBot, and start a match against it. Windows may warn about `stxry.exe` because it is not signed.
-(`make_download.py` builds and updates this download.)
+Download it once: the bot fetches the newest snapshot of the network each time it starts.
+(`make_download.py` builds the download; `publish_live.py` uploads new snapshots while training runs.)
 
 Not in this repository: the training checkpoints, the Python environments, the arena collision meshes (they come from the
 game's own files, so dump your own) and Chronos's files (training against Chronos or copying it needs your own
