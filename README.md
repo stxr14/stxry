@@ -3,6 +3,12 @@
 **V1.2, work in progress.** A 1v1 Rocket League bot. Offline matches only, never online.
 `bot\PPO_POLICY.pt` is a snapshot of the network while it is still training.
 
+## Just want to play it?
+**[Download the latest V1.2 snapshot](https://github.com/stxr14/stxry/releases/latest/download/stxry-v1.2.zip)**
+(Windows, 175 MB). Install [RLBot v5](https://rlbot.org), extract the zip, add the `stxry-v1.2` folder as a bot folder
+in RLBot, and start a match against it. Windows may warn about `stxry.exe` because it is not signed.
+(`make_download.py` builds and updates this download.)
+
 Not in this repository: the training checkpoints, the Python environments, the arena collision meshes (they come from the
 game's own files, so dump your own) and Chronos's files (training against Chronos or copying it needs your own
 install of it). The training notes below assume the author's local folder.

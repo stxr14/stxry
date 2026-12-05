@@ -15,8 +15,10 @@ HOME = Path(sys.executable).parent if FROZEN else Path(__file__).parent.parent
 DATA = Path(os.environ.get("STXRY_DATA") or HOME / "data")
 
 # a release is fixed: ignore whatever options happen to be set on this PC
-os.environ.update(FREESTYLE_POLICY=str(DATA / "PPO_POLICY.pt"),
-                  FREESTYLE_SCRIPT_KICKOFF="0", FREESTYLE_SAMPLE="0")
+# (touches off: the network has not learned the touch-before-reset rule yet, so resets count at once)
+os.environ.update(FREESTYLE_POLICY=str(DATA / "PPO_POLICY.pt"), FREESTYLE_SCRIPT_KICKOFF="0", FREESTYLE_SAMPLE="0",
+                  FREESTYLE_SWITCH="1", FREESTYLE_TOUCHES="0")
+os.environ.pop("FREESTYLE_AIR_POLICY", None)
 if not FROZEN:
     sys.path.insert(0, str(Path(__file__).parent))
 
