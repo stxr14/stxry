@@ -1,0 +1,27 @@
+# stxry bot (blue) vs an All-Star Psyonix bot (orange). Offline exhibition match, 1v1.
+[rlbot]
+launcher = "nolaunch"
+auto_start_agents = true
+wait_for_agents = true
+
+[match]
+game_mode = "Soccar"
+game_map_upk = "Stadium_P"
+skip_replays = true
+instant_start = false
+enable_rendering = true
+enable_state_setting = true
+existing_match_behavior = "Restart"
+
+[mutators]
+match_length = "Unlimited"
+
+[[cars]]
+config_file = "bot.toml"
+team = 0
+type = "rlbot"
+
+[[cars]]
+team = 1
+type = "psyonix"
+skill = "allstar"

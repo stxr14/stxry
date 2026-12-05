@@ -1,0 +1,27 @@
+# You (blue, human) vs a Psyonix All-Star bot (orange). No learned bot in the match; used to RECORD your gameplay.
+[rlbot]
+launcher = "epic"
+auto_start_agents = true
+wait_for_agents = true
+
+[match]
+game_mode = "Soccar"
+game_map_upk = "Stadium_P"
+skip_replays = true
+instant_start = false
+enable_rendering = false
+enable_state_setting = true
+existing_match_behavior = "Restart"
+
+[mutators]
+match_length = "Unlimited"
+
+[[cars]]
+team = 0
+type = "human"
+
+[[cars]]
+name = "Rex"
+team = 1
+type = "psyonix"
+skill = "allstar"

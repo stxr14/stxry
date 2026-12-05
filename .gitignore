@@ -1,0 +1,27 @@
+# environments and tools
+.venv/
+.venv-bot/
+.uv-cache/
+python/
+tools/
+third_party/
+__pycache__/
+*.pyc
+
+# game files: never publish
+collision_meshes/
+collision_meshes_uu/
+
+# training output, other versions, other people's data
+checkpoints/
+releases/
+logs/
+eval_out/
+data/
+bot/snapshots/
+*.log
+training_stage.txt
+touch_rule_from.txt
+
+# Chronos files, should they ever be copied here
+*.lt

@@ -1,0 +1,9 @@
+[settings]
+agent_id = "stxry/stxry"
+name = "stxry V1.2 (WIP)"     # unreleased versions: "stxry V<version> (WIP)"; releases drop the "(WIP)"
+run_command = "..\\.venv-bot\\Scripts\\python.exe bot.py"
+
+[details]
+description = "1v1 freestyle bot trained with RLGym-PPO in RocketSim"
+developer = "stxry"
+language = "python"
